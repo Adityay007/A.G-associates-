@@ -15,8 +15,8 @@ NAV_LINKS = [
     {"name": "Contact", "url": "/contact.html"},
 ]
 
-def render_nav(current_path):
-    nav_html = '<nav class="navbar">\n  <div class="container">\n    <a href="/index.html" class="brand-logo"><span class="gold-text">A.G.</span> LAW ASSOCIATES</a>\n    <button class="mobile-menu-toggle" aria-label="Toggle menu">&#9776;</button>\n    <ul class="nav-links">\n'
+def render_nav(current_path, prefix):
+    nav_html = f'<nav class="navbar">\n  <div class="container">\n    <a href="{prefix}index.html" class="brand-logo"><span class="gold-text">A.G.</span> LAW ASSOCIATES</a>\n    <button class="mobile-menu-toggle" aria-label="Toggle menu">&#9776;</button>\n    <ul class="nav-links">\n'
     for link in NAV_LINKS:
         is_active = False
         if link['url'] == current_path or (link['url'] == '/index.html' and current_path == '/'):
@@ -25,12 +25,14 @@ def render_nav(current_path):
             is_active = True
 
         active_class = ' class="active"' if is_active else ''
-        nav_html += f'      <li><a href="{link["url"]}"{active_class}>{link["name"]}</a></li>\n'
+        # Strip leading slash for relative links
+        rel_url = link["url"].lstrip('/')
+        nav_html += f'      <li><a href="{prefix}{rel_url}"{active_class}>{link["name"]}</a></li>\n'
     nav_html += '    </ul>\n  </div>\n</nav>'
     return nav_html
 
-def render_footer():
-    return """
+def render_footer(prefix):
+    return f"""
 <footer class="site-footer">
     <div class="container footer-content">
         <div class="footer-column">
@@ -45,12 +47,12 @@ def render_footer():
         <div class="footer-column">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="/index.html">Home</a></li>
-                <li><a href="/about.html">About Us</a></li>
-                <li><a href="/team.html">Meet Our Team</a></li>
-                <li><a href="/practice-areas/index.html">Practice Areas</a></li>
-                <li><a href="/blog/index.html">Blog</a></li>
-                <li><a href="/contact.html">Contact Us</a></li>
+                <li><a href="{prefix}index.html">Home</a></li>
+                <li><a href="{prefix}about.html">About Us</a></li>
+                <li><a href="{prefix}team.html">Meet Our Team</a></li>
+                <li><a href="{prefix}practice-areas/index.html">Practice Areas</a></li>
+                <li><a href="{prefix}blog/index.html">Blog</a></li>
+                <li><a href="{prefix}contact.html">Contact Us</a></li>
             </ul>
         </div>
         <div class="footer-column">
@@ -64,9 +66,9 @@ def render_footer():
         <div class="container">
             <p>&copy; 2024 A.G. Law Associates. All Rights Reserved.</p>
             <ul class="legal-links">
-                <li><a href="/privacy-policy.html">Privacy Policy</a></li>
-                <li><a href="/terms.html">Terms & Conditions</a></li>
-                <li><a href="/disclaimer.html">Disclaimer</a></li>
+                <li><a href="{prefix}privacy-policy.html">Privacy Policy</a></li>
+                <li><a href="{prefix}terms.html">Terms & Conditions</a></li>
+                <li><a href="{prefix}disclaimer.html">Disclaimer</a></li>
             </ul>
         </div>
     </div>
@@ -86,6 +88,12 @@ def generate_html(page_data, output_path, current_url_path):
     prefix = "../" * depth if depth > 0 else "./"
     if current_url_path == "/index.html":
         prefix = "./"
+
+    # Replace absolute paths in content with relative paths
+    content = content.replace('href="/', f'href="{prefix}')
+    content = content.replace('src="/', f'src="{prefix}')
+    content = content.replace('url(\'/', f'url(\'{prefix}')
+    content = content.replace('url("/', f'url("{prefix}')
 
     template = f"""<!DOCTYPE html>
 <html lang="en">
@@ -116,10 +124,10 @@ def generate_html(page_data, output_path, current_url_path):
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="{prefix}css/styles.css">
 
     <!-- Favicon -->
-    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="{prefix}images/favicon.ico" type="image/x-icon">
 
     <!-- Schema Markup -->
     <script type="application/ld+json">
@@ -145,7 +153,7 @@ def generate_html(page_data, output_path, current_url_path):
                 </div>
             </div>
         </div>
-        {render_nav(current_url_path)}
+        {render_nav(current_url_path, prefix)}
     </header>
 
     <!-- Main Content -->
@@ -154,7 +162,7 @@ def generate_html(page_data, output_path, current_url_path):
     </main>
 
     <!-- Footer -->
-    {render_footer()}
+    {render_footer(prefix)}
 
     <!-- Floating Buttons -->
     <a href="https://wa.me/919415348684" class="floating-whatsapp" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -162,7 +170,7 @@ def generate_html(page_data, output_path, current_url_path):
     <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
 
     <!-- Scripts -->
-    <script src="/js/main.js"></script>
+    <script src="{prefix}js/main.js"></script>
 </body>
 </html>"""
 
