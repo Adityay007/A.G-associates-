@@ -1,0 +1,15 @@
+127.0.0.1 - - [26/Jun/2026 21:22:25] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:22:26] "GET /css/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:22:26] "GET /js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:22:26] code 404, message File not found
+127.0.0.1 - - [26/Jun/2026 21:22:26] "GET /images/hero-bg.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [26/Jun/2026 21:24:24] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:24:24] "GET /js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:24:24] "GET /css/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:24:24] code 404, message File not found
+127.0.0.1 - - [26/Jun/2026 21:24:24] "GET /images/hero-bg.jpg HTTP/1.1" 404 -
+127.0.0.1 - - [26/Jun/2026 21:29:57] "GET /index.html HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:29:57] "GET /css/styles.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:29:57] "GET /js/main.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Jun/2026 21:29:57] code 404, message File not found
+127.0.0.1 - - [26/Jun/2026 21:29:57] "GET /images/hero-bg.jpg HTTP/1.1" 404 -

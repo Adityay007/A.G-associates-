@@ -37,7 +37,7 @@ def render_footer(prefix):
     <div class="container footer-content">
         <div class="footer-column">
             <h3>A.G. LAW ASSOCIATES</h3>
-            <p>Providing premium legal services with integrity and excellence. Based in Prayagraj, Uttar Pradesh.</p>
+            <p>Advocates and Legal Consultants based in Prayagraj, Uttar Pradesh.</p>
             <div class="social-links">
                 <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
                 <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
@@ -77,7 +77,7 @@ def render_footer(prefix):
 
 def generate_html(page_data, output_path, current_url_path):
     title = page_data.get("title", "A.G. Law Associates")
-    description = page_data.get("description", "Premium Law Firm in Prayagraj, UP.")
+    description = page_data.get("description", "Advocates and Legal Consultants in Prayagraj, UP.")
     content = page_data.get("content", "")
     schema = page_data.get("schema", "{}")
     canonical = BASE_URL + current_url_path
@@ -135,6 +135,18 @@ def generate_html(page_data, output_path, current_url_path):
     </script>
 </head>
 <body>
+    <!-- BCI Disclaimer Modal -->
+    <div id="bci-disclaimer-modal" class="disclaimer-modal">
+        <div class="disclaimer-content">
+            <h2>Disclaimer</h2>
+            <p>According to the rules of the Bar Council of India, we are not permitted to solicit work or advertise. By clicking on the 'I Agree' below, the user acknowledges the following:</p>
+            <p>There has been no advertisement, personal communication, solicitation, invitation, or inducement of any sort whatsoever from us or any of our members to solicit any work through this website.</p>
+            <p>The user wishes to gain more information about us for their own information and use.</p>
+            <p>The information about us is provided to the user only on their specific request. Any information obtained or materials downloaded from this website is completely at the user's volition, and any transmission, receipt, or use of this site does not create any lawyer-client relationship.</p>
+            <button id="btn-agree" class="btn btn-primary">I Agree</button>
+        </div>
+    </div>
+
     <!-- Loading Animation -->
     <div id="loader" class="loader-container">
         <div class="spinner"></div>
@@ -163,11 +175,6 @@ def generate_html(page_data, output_path, current_url_path):
 
     <!-- Footer -->
     {render_footer(prefix)}
-
-    <!-- Floating Buttons -->
-    <a href="https://wa.me/919415348684" class="floating-whatsapp" target="_blank" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <a href="tel:+919415348684" class="sticky-call" aria-label="Call Now"><i class="fas fa-phone-alt"></i></a>
-    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
 
     <!-- Scripts -->
     <script src="{prefix}js/main.js"></script>
@@ -201,7 +208,7 @@ def main():
     print("Building site...")
 
     pages_dir = "pages"
-    output_dir = "output"
+    output_dir = "."
 
     # ensure output directories
     os.makedirs(output_dir, exist_ok=True)
@@ -246,7 +253,7 @@ def main():
 
                 page_data = {
                     "title": title_guess,
-                    "description": f"A.G. Law Associates - {title_guess}. Premium legal services in Prayagraj.",
+                    "description": f"A.G. Law Associates - {title_guess}.",
                     "content": content,
                     "schema": schema
                 }
@@ -261,16 +268,7 @@ def main():
     generate_robots(os.path.join(output_dir, 'robots.txt'))
     print("Generated robots.txt")
 
-    # Copy assets to output (css, js, images) using platform-agnostic shutil
-    if os.path.exists('css'):
-        shutil.copytree('css', os.path.join(output_dir, 'css'), dirs_exist_ok=True)
-    if os.path.exists('js'):
-        shutil.copytree('js', os.path.join(output_dir, 'js'), dirs_exist_ok=True)
-    if os.path.exists('images'):
-        shutil.copytree('images', os.path.join(output_dir, 'images'), dirs_exist_ok=True)
-    else:
-        # Create dummy dir in output since we have placeholders
-        os.makedirs(os.path.join(output_dir, 'images'), exist_ok=True)
+    # Output is now root directory, no need to copy assets
 
     print("Build complete.")
 
